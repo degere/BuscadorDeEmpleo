@@ -45,6 +45,7 @@ mod ico {
     pub const RELOJ: char = '\u{f017}';
     pub const NUBE: char = '\u{f0c2}';
     pub const AJUSTES: char = '\u{f013}';
+    pub const GATO: char = '\u{f6be}';
 
     pub fn c(codigo: char, tamano: f32, color: egui::Color32) -> RichText {
         RichText::new(codigo.to_string()).size(tamano).color(color)
@@ -474,9 +475,25 @@ impl eframe::App for App {
                 }
 
                 ui.with_layout(egui::Layout::bottom_up(egui::Align::LEFT), |ui| {
+                    ui.add_space(10.0);
+                    // pie: logo del gato negro + degere
+                    ui.horizontal(|ui| {
+                        ui.add_space(6.0);
+                        let (rect, _) = ui.allocate_exact_size(egui::vec2(30.0, 30.0), egui::Sense::hover());
+                        ui.painter().rect_filled(rect, 7.0, egui::Color32::from_rgb(233, 236, 244));
+                        ui.painter().text(
+                            rect.center(),
+                            egui::Align2::CENTER_CENTER,
+                            ico::GATO,
+                            egui::FontId::proportional(16.0),
+                            egui::Color32::BLACK,
+                        );
+                        ui.label(egui::RichText::new("degere").size(13.5).strong().color(color::TEXTO_SUAVE));
+                    });
                     ui.add_space(8.0);
                     let nuevos = self.avisos.iter().filter(|a| a.nuevo).count();
                     ui.horizontal(|ui| {
+                        ui.add_space(6.0);
                         ui.label(ico::c(ico::ESTRELLA, 12.0, color::ACENTO));
                         ui.label(
                             egui::RichText::new(format!(
